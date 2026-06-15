@@ -20,6 +20,8 @@ The core of Sentinel is a multivariate Bidirectional LSTM autoencoder with an at
 
 This avoids the need for labeled leakage examples, which don't exist for live agent systems, by framing detection as an anomaly detection problem rather than classification.
 
+This kind of temporal anomaly detection, learning a normal pattern and flagging deviations in real time, is a well established approach in continuous monitoring systems, and this project applies the same principle to AI agent behavior on chain.
+
 ## Running it
 
 ```bash
@@ -29,15 +31,9 @@ python sentinel.py
 
 The script generates simulated normal agent behavior, trains the model, then runs a live monitoring loop on a stream where anomalous behavior is injected partway through. Output shows real time anomaly scores and flags.
 
-## Background
-
-This approach grew out of work on [Sunstone](https://sunstone-project-page.vercel.app), an IoT health monitoring system that uses a similar temporal anomaly detection principle, watching continuous physiological sensor data to flag deviations before they become emergencies. Sentinel applies the same core idea to AI agent behavioral data in a Web3 context.
-
-A roadmap for extending this PoC, including a dual-channel architecture and integration into existing leakage detection tooling, is available on the [project site](https://sunstone-project-page.vercel.app/roadmap.html).
-
 ## Status
 
-This is an early proof of concept. The current script demonstrates the detection approach on simulated data. Next steps involve building out a standardized dataset of real agent behavioral signals and integrating the detector as a live monitoring module alongside existing leakage analysis tools.
+This is an early proof of concept. The current script demonstrates the detection approach on simulated data. Next steps involve building out a standardized dataset of real agent behavioral signals, adding a more refined multi-channel architecture, and integrating the detector as a live monitoring module alongside existing leakage analysis tools.
 
 ## License
 
